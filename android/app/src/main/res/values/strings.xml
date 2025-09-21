@@ -1,0 +1,10 @@
+<resources>
+  <string name="app_name">Seekras</string>
+  <string name="expo_system_ui_user_interface_style" translatable="false">automatic</string>
+  <string name="expo_splash_screen_resize_mode" translatable="false">contain</string>
+  <string name="expo_splash_screen_status_bar_translucent" translatable="false">false</string>
+  <string name="server_client_id">1045030991543-q9jgv8t6polsd723i5m343p96c5furiv.apps.googleusercontent.com</string>
+
+  <string name="facebook_app_id">1513050003023440</string>
+<string name="fb_login_protocol_scheme">fb1513050003023440</string>
+</resources>

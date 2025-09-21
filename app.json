@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Seekras",
+    "slug": "Seekras",
+    "owner": "Seekras",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "seekras",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.seekras.tn"
+    },
+    "sdkVersion": "51.0.0",
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.seekras.tn"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+
+    "plugins": [
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "image": "./assets/splash-icon.png"
+        }
+      ],
+      "react-native-edge-to-edge",
+      "expo-font",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1045030991543-c1rh8t0tohi4vtfmdptlik5c1ibejkbi"
+        }
+      ]
+    ],
+    "extra": {
+      "facebookScheme": "fb1513050003023440",
+      "facebookAppId": "1513050003023440",
+      "facebookDisplayName": "Seekras",
+      "eas": {
+        "projectId": "afc13189-2ce6-4f00-a9d6-d1a261c5c698"
+      }
+    }
+  }
+}
