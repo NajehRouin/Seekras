@@ -393,7 +393,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, navigation }) => {
                 onPress={() => handleImagePress(url, index)}
               >
                 <Image
-                  source={{ uri: `${baseUrl}${url}` }}
+                  source={{ uri: url }}
                   style={PostCardStyles.imagesGallery}
                 />
               </TouchableOpacity>
@@ -446,7 +446,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, navigation }) => {
             {images.map((url, index) => (
               <Image
                 key={index}
-                source={{ uri: `${baseUrl}${url}` }}
+                source={{ uri: `${url}` }}
                 style={styles.fullScreenImage}
                 resizeMode="contain"
               />

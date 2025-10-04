@@ -22,6 +22,7 @@ import {
   joinConversations,
   disconnectSocket,
 } from "../../../utils/socket";
+import { profilIcon } from "../../../assets/Index";
 
 interface Sender {
   id: string;
@@ -82,9 +83,7 @@ const ChatDetailsList: React.FC<ChatDetailsListProps> = ({
           id: msg.sender._id,
           firstName: msg.sender.firstName,
           fullName: msg.sender.profileId?.fullName || "Unknown",
-          profileImage:
-            msg.sender.profileId?.profileImage ||
-            "https://via.placeholder.com/50",
+          profileImage: msg?.sender?.profileId?.profileImage,
         },
         message: msg.message,
         sender_id: msg.sender._id,
@@ -120,9 +119,7 @@ const ChatDetailsList: React.FC<ChatDetailsListProps> = ({
               id: newMessage.sender._id,
               firstName: newMessage.sender.firstName,
               fullName: newMessage.sender.profileId?.fullName || "Unknown",
-              profileImage:
-                newMessage.sender.profileId?.profileImage ||
-                "https://via.placeholder.com/50",
+              profileImage: newMessage?.sender?.profileId?.profileImage,
             },
             message: newMessage.message,
             sender_id: newMessage.sender._id,
@@ -189,8 +186,7 @@ const ChatDetailsList: React.FC<ChatDetailsListProps> = ({
           id: user?._id || "",
           firstName: user?.firstName || "Me",
           fullName: user?.profileId?.fullName || "Me",
-          profileImage:
-            user?.profileId?.profileImage || "https://via.placeholder.com/50",
+          profileImage: user?.profileId?.profileImage || profilIcon,
         },
         message: response?.message?.message,
         sender_id: user?._id,

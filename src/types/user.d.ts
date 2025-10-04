@@ -27,6 +27,9 @@ interface LoginResponse {
       pushNotificationEnabled: boolean;
       hobbiesId: [];
       interestedId: [];
+      favoriteActivities?: string[];
+      privacySettings?;
+      notificationSettings?;
     };
   };
   status: string;
@@ -154,4 +157,69 @@ interface ProductParams {
   condition: string;
   listingType: string;
   token: string;
+}
+
+interface UpdateBasicInfoParams {
+  image?: string | File | { uri: string; name: string; type: string };
+  username?: string;
+  bio?: string;
+  email?: string;
+  location?: string;
+  favoriteActivities?: string[];
+  token: string;
+}
+
+interface UpdateBasicInfoResponse {
+  message: string;
+  profile?: {
+    fullName: string;
+    location: string;
+    bio: string;
+    profileImage?: string;
+    favoriteActivities: string[];
+  };
+}
+
+interface UpdatePrivacySettingsParams {
+  privacySettings: {
+    showVisitedPlaces: boolean;
+    showAchievements: boolean;
+    allowTagging: boolean;
+    publicProfile: boolean;
+  };
+  token: string;
+}
+
+interface UpdateNotificationSettingsParams {
+  notificationSettings: {
+    newComments: boolean;
+    newLikes: boolean;
+    newFollowers: boolean;
+    appUpdates: boolean;
+  };
+  token: string;
+}
+
+interface UpdatePrivacySettingsResponse {
+  message: string;
+  profile?: {
+    fullName: string;
+    location: string;
+    bio: string;
+    profileImage?: string;
+    favoriteActivities: string[];
+    privacySettings: {
+      showVisitedPlaces: boolean;
+      showAchievements: boolean;
+      allowTagging: boolean;
+      publicProfile: boolean;
+    };
+
+    notificationSettings: {
+      newComments: boolean;
+      newLikes: boolean;
+      newFollowers: boolean;
+      appUpdates: boolean;
+    };
+  };
 }

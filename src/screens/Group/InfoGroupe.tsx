@@ -26,6 +26,7 @@ import {
 } from "../../utils/api";
 import { useAuth } from "../../stores/authStore";
 import { Icon } from "../../assets/Icons/Index";
+import { profilIcon } from "../../assets/Index";
 
 // Types
 interface Member {
@@ -200,7 +201,7 @@ const InfoGroupeScreen: React.FC<InfoGroupeScreenProps> = ({ navigation }) => {
 
   // Mettre à jour le groupe
   const handleUpdateGroupe = async () => {
-    if (!groupeId || !editName.trim()) {
+    if (!groupeId || !editName) {
       Alert.alert("Erreur", "Le nom du groupe est requis.");
       return;
     }
@@ -271,7 +272,11 @@ const InfoGroupeScreen: React.FC<InfoGroupeScreenProps> = ({ navigation }) => {
           activeOpacity={0.8}
         >
           <Image
-            source={{ uri: item.profileId.profileImage.trim() }}
+            source={
+              item.profileId.profileImage
+                ? { uri: item.profileId.profileImage }
+                : profilIcon
+            }
             style={styles.memberAvatar}
           />
           <Text style={styles.memberName}>{item.profileId.fullName}</Text>
@@ -303,7 +308,7 @@ const InfoGroupeScreen: React.FC<InfoGroupeScreenProps> = ({ navigation }) => {
       <>
         <View style={styles.imageContainer}>
           <Image
-            source={{ uri: `${baseUrl}${groupe.image}` }}
+            source={{ uri: `${groupe.image}` }}
             style={styles.groupeImage}
           />
 
@@ -355,7 +360,11 @@ const InfoGroupeScreen: React.FC<InfoGroupeScreenProps> = ({ navigation }) => {
   const renderNonMember = ({ item }: { item: Member }) => (
     <View style={styles.nonMemberItem}>
       <Image
-        source={{ uri: item.profileId.profileImage.trim() }}
+        source={
+          item.profileId.profileImage
+            ? { uri: item.profileId.profileImage }
+            : profilIcon
+        }
         style={styles.memberAvatar}
       />
       <Text style={styles.memberName}>{item.profileId.fullName}</Text>
@@ -439,7 +448,7 @@ const InfoGroupeScreen: React.FC<InfoGroupeScreenProps> = ({ navigation }) => {
             <TouchableOpacity onPress={pickImage} style={styles.imagePicker}>
               <Image
                 source={{
-                  uri: editImage?.uri || `${baseUrl}${groupe.image}`,
+                  uri: editImage?.uri || `${groupe.image}`,
                 }}
                 style={styles.editImage}
               />

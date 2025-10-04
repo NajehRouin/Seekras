@@ -65,9 +65,7 @@ const ConversationList: React.FC<ConversationListProps> = ({
             sender: {
               id: otherParticipant?.id || "",
               name: otherParticipant?.fullName || "Utilisateur inconnu",
-              avatar:
-                otherParticipant?.profileImage ||
-                "https://via.placeholder.com/50",
+              avatar: otherParticipant?.profileImage,
             },
             message: chat.lastMessage.message,
             time: new Date(chat.lastMessage.createdAt).toLocaleTimeString([], {

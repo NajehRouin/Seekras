@@ -27,6 +27,7 @@ import {
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useTheme } from "../../hooks/useTheme";
 import CustomInput from "../../components/Reusables-Component/CustomInput";
+import { profilIcon } from "../../assets/Index";
 
 type RootStackParamList = {
   Profile: undefined;
@@ -197,7 +198,10 @@ const FollowingByUserScreen: React.FC = () => {
       style={styles.userContainer}
       onPress={() => navigateToProfile(item.id)}
     >
-      <Image source={{ uri: item.imageUrl }} style={styles.userImage} />
+      <Image
+        source={item.imageUrl ? { uri: item.imageUrl } : profilIcon}
+        style={styles.userImage}
+      />
       <Text style={[styles.userName, { color: theme.text }]}>{item.name}</Text>
       {item?.id !== user?._id && (
         <TouchableOpacity

@@ -41,6 +41,7 @@ type RootStackParamList = {
     };
   };
 };
+
 interface ChatListProps {
   chats: ChatMessage[];
   navigation: NativeStackNavigationProp<AppStackParamList>;

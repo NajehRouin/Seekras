@@ -1,4 +1,4 @@
-export const baseUrl: string = "http://192.168.1.15:5000/api";
+export const baseUrl: string = "http://10.201.126.140:5000/api";
 import * as ImagePicker from "expo-image-picker";
 import { Product, ProcustUser } from "../data/Marketplace";
 
@@ -1258,7 +1258,7 @@ export const createChatProduct = async ({
   const response = await fetch(`${baseUrl}/chatproduct`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${token}`,
+      Authorization: `${token}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
@@ -1266,7 +1266,7 @@ export const createChatProduct = async ({
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || `Erreur HTTP: ${response.status}`);
+    throw new Error(errorData.message || `Erreur HTTP: ${response}`);
   }
 
   return await response.json();
@@ -1441,6 +1441,146 @@ export const updatePassword = async (
   } catch (error) {
     throw new Error(
       error instanceof Error ? error.message : "Error update password"
+    );
+  }
+};
+
+export const updateBasicInfo = async ({
+  image,
+  username = "",
+  bio = "",
+  email = "",
+  location = "",
+  favoriteActivities = [],
+  token,
+}: UpdateBasicInfoParams): Promise<any> => {
+  try {
+    const formData = new FormData();
+
+    if (image) {
+      if (typeof image === "string") {
+        formData.append("image", image);
+      } else if ("uri" in image) {
+        formData.append("image", {
+          uri: image.uri,
+          name: image.name || "profile.jpg",
+          type: image.type || "image/jpeg",
+        } as any);
+      } else {
+        formData.append("image", image);
+      }
+    }
+
+    formData.append("username", username);
+    formData.append("bio", bio);
+    formData.append("email", email);
+    formData.append("location", location);
+
+    formData.append("favoriteActivities", JSON.stringify(favoriteActivities));
+
+    // Envoyer la requête
+    const response = await fetch(`${baseUrl}/updateBasicInfo`, {
+      method: "POST",
+      headers: {
+        Authorization: `${token}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Erreur backend :", errorData);
+      throw new Error(errorData.error || "Erreur lors de la mise à jour");
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error: any) {
+    console.error("Erreur lors de la mise à jour des infos :", error);
+    throw new Error(error.message || "Erreur lors de la mise à jour");
+  }
+};
+
+export const updatePrivacySettings = async ({
+  privacySettings,
+  token,
+}: UpdatePrivacySettingsParams): Promise<UpdatePrivacySettingsResponse> => {
+  try {
+    const formData = new FormData();
+    formData.append("privacySettings", JSON.stringify(privacySettings));
+
+    const response = await fetch(`${baseUrl}/UpdatePrivacy`, {
+      method: "POST",
+      headers: {
+        Authorization: `${token}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.text();
+
+      throw new Error(
+        errorData ||
+          "Erreur lors de la mise à jour des paramètres de confidentialité"
+      );
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error: any) {
+    console.error(
+      "Erreur lors de la mise à jour des paramètres de confidentialité :",
+      error
+    );
+    throw new Error(
+      error.message ||
+        "Erreur lors de la mise à jour des paramètres de confidentialité"
+    );
+  }
+};
+
+export const updateNotificationSettings = async ({
+  notificationSettings,
+  token,
+}: UpdateNotificationSettingsParams): Promise<UpdatePrivacySettingsResponse> => {
+  try {
+    const formData = new FormData();
+    formData.append(
+      "notificationSettings",
+      JSON.stringify(notificationSettings)
+    );
+
+    const response = await fetch(`${baseUrl}/updatNotification`, {
+      method: "POST",
+      headers: {
+        Authorization: `${token}`,
+      },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.text();
+
+      throw new Error(
+        errorData ||
+          "Erreur lors de la mise à jour des paramètres de confidentialité"
+      );
+    }
+
+    const data = await response.json();
+
+    return data;
+  } catch (error: any) {
+    console.error(
+      "Erreur lors de la mise à jour des paramètres de confidentialité :",
+      error
+    );
+    throw new Error(
+      error.message ||
+        "Erreur lors de la mise à jour des paramètres de confidentialité"
     );
   }
 };

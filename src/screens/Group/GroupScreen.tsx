@@ -47,7 +47,7 @@ const GroupScreen: React.FC<groupScreenProps> = ({ navigation }) => {
         (group: ConversationGroupe) => ({
           id: group._id,
           name: group.name,
-          avatar: baseUrl + group.image,
+          avatar: group.image,
           message: group.lastMessage?.message || "No messages yet",
           time: group.lastMessage?.createdAt
             ? new Date(group.lastMessage.createdAt).toLocaleTimeString()
@@ -79,7 +79,7 @@ const GroupScreen: React.FC<groupScreenProps> = ({ navigation }) => {
             const formattedChat: ChatGroup = {
               id: groupe._id,
               name: groupe.name,
-              avatar: baseUrl + groupe.image,
+              avatar: groupe.image,
               message: groupe.lastMessage?.message,
               time: groupe.lastMessage?.createdAt
                 ? new Date(groupe.lastMessage.createdAt).toLocaleTimeString()

@@ -146,10 +146,7 @@ const MyListingsScreen: React.FC<MyListingsScreenProps> = ({ navigation }) => {
 
   const renderProductItem = ({ item }: { item: ProcustUser }) => (
     <View style={[styles.productCard, { backgroundColor: theme.background }]}>
-      <Image
-        source={{ uri: `${baseUrl}${item.image}` }}
-        style={styles.productImage}
-      />
+      <Image source={{ uri: `${item.image}` }} style={styles.productImage} />
       <View style={styles.productInfo}>
         <Text style={[styles.productTitle, { color: theme.text }]}>
           {item.title}

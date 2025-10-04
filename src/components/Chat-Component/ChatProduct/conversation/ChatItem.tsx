@@ -3,6 +3,7 @@ import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 import { useTheme } from "../../../../hooks/useTheme";
 import { fonts, sizes } from "../../../../constants";
 import { ChatScreenStyles } from "../../../../styles/Chat-Styles/ChatScreen";
+import { profilIcon } from "../../../../assets/Index";
 
 interface ChatItemProps {
   chat: ChatMessage;
@@ -18,7 +19,7 @@ const ChatItem: React.FC<ChatItemProps> = ({ chat, onPress }) => {
       onPress={onPress}
     >
       <Image
-        source={{ uri: chat.sender.avatar }}
+        source={chat.sender.avatar ? { uri: chat.sender.avatar } : profilIcon}
         style={ChatScreenStyles.chatAvatar}
       />
       <View style={ChatScreenStyles.chatContent}>

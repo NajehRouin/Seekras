@@ -188,6 +188,7 @@ function ProductDetailsScreen({
           image: product?.image,
           token,
         });
+
         conversationId = response._id;
       }
 
@@ -196,13 +197,10 @@ function ProductDetailsScreen({
         recipient: {
           id,
           fullName: product?.userId?.profileId?.fullName || "Unknown",
-          profileImage:
-            product?.userId?.profileId?.profileImage ||
-            "https://via.placeholder.com/50",
+          profileImage: product?.userId?.profileId?.profileImage || profilIcon,
         },
       });
     } catch (error) {
-      console.error("Erreur lors de la gestion de la conversation:", error);
       setError(
         "Erreur lors de la création ou de l'ouverture de la conversation"
       );
@@ -284,7 +282,7 @@ function ProductDetailsScreen({
         onPress={() => handleSimilarProductPress(item._id)}
       >
         <Image
-          source={item.image ? { uri: `${baseUrl}${item.image}` } : profilIcon}
+          source={item.image ? { uri: `${item.image}` } : profilIcon}
           style={styles.similarProductImage}
         />
         <View style={styles.similarProductInfo}>
@@ -364,10 +362,10 @@ function ProductDetailsScreen({
               product.additionalImages &&
               product.additionalImages[selectedImageIndex]
                 ? {
-                    uri: `${baseUrl}${product.additionalImages[selectedImageIndex]}`,
+                    uri: `${product.additionalImages[selectedImageIndex]}`,
                   }
                 : product.image
-                ? { uri: `${baseUrl}${product.image}` }
+                ? { uri: `${product.image}` }
                 : profilIcon
             }
             style={styles.mainImage}
@@ -397,7 +395,7 @@ function ProductDetailsScreen({
                 ]}
               >
                 <Image
-                  source={image ? { uri: `${baseUrl}${image}` } : profilIcon}
+                  source={image ? { uri: `${image}` } : profilIcon}
                   style={styles.thumbnailImage}
                 />
               </TouchableOpacity>
@@ -503,9 +501,7 @@ function ProductDetailsScreen({
                 source={
                   product.userId.profileId.profileImage
                     ? { uri: product.userId.profileId.profileImage }
-                    : {
-                        uri: "https://randomuser.me/api/portraits/women/45.jpg",
-                      }
+                    : profilIcon
                 }
                 style={styles.chatUserImage}
               />

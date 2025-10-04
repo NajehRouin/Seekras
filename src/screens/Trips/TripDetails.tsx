@@ -19,6 +19,7 @@ import { Picker } from "@react-native-picker/picker"; // Correct import
 import moment from "moment";
 import { useAuth } from "../../stores/authStore";
 import Toast from "react-native-toast-message";
+import { profilIcon } from "../../assets/Index";
 interface RouteParams {
   tripId: string;
 }
@@ -98,18 +99,14 @@ const TripDetails: React.FC = () => {
           date: trip.date,
           description: trip.description,
           sportType: trip.sportType,
-          Image: trip.Image.startsWith("http")
-            ? trip.Image
-            : `${baseUrl}/${trip.Image}`,
+          Image: trip.Image,
         });
 
         setTeammates(
           trip.teammates.map((teammate: any) => ({
             id: teammate._id,
             name: teammate.profileId?.fullName || teammate.firstName,
-            avatar:
-              teammate.profileId?.profileImage ||
-              "https://via.placeholder.com/50",
+            avatar: teammate?.profileId?.profileImage,
           }))
         );
 
@@ -275,7 +272,6 @@ const TripDetails: React.FC = () => {
   const hideTimePicker = () => setTimePickerVisible(false);
 
   const handleDateConfirm = (date: Date) => {
-    console.log("Date selected:", date);
     setSelectedDate(date);
     hideDatePicker();
     showTimePicker();
@@ -422,7 +418,11 @@ const TripDetails: React.FC = () => {
                 {teammates.map((teammate) => (
                   <View key={teammate.id} style={styles.teammateItem}>
                     <Image
-                      source={{ uri: teammate.avatar }}
+                      source={
+                        teammate?.avatar
+                          ? { uri: teammate?.avatar }
+                          : profilIcon
+                      }
                       style={styles.teammateAvatar}
                     />
                     <Text style={styles.teammateName}>{teammate.name}</Text>
@@ -433,26 +433,6 @@ const TripDetails: React.FC = () => {
                   <Text style={styles.addTeammateText}>Add</Text>
                 </TouchableOpacity>
               </ScrollView>
-            </View>
-            <View style={styles.weatherContainer}>
-              <Text style={styles.sectionTitle}>Weather Forecast</Text>
-              <View style={styles.weatherRow}>
-                <View style={styles.weatherDay}>
-                  <Text style={styles.weatherDate}>Jan 6</Text>
-                  <Icon name="sunny-outline" size={28} color="#FFB800" />
-                  <Text style={styles.weatherTemp}>23°C</Text>
-                </View>
-                <View style={styles.weatherDay}>
-                  <Text style={styles.weatherDate}>Jan 7</Text>
-                  <Icon name="partly-sunny-outline" size={28} color="#FFB800" />
-                  <Text style={styles.weatherTemp}>22°C</Text>
-                </View>
-                <View style={styles.weatherDay}>
-                  <Text style={styles.weatherDate}>Jan 8</Text>
-                  <Icon name="rainy-outline" size={28} color="#4A90E2" />
-                  <Text style={styles.weatherTemp}>19°C</Text>
-                </View>
-              </View>
             </View>
           </View>
         )}
@@ -543,11 +523,11 @@ const TripDetails: React.FC = () => {
       </ScrollView>
 
       {/* Bottom Action Button */}
-      <View style={styles.bottomButtonContainer}>
+      {/* <View style={styles.bottomButtonContainer}>
         <TouchableOpacity style={styles.mainActionButton}>
           <Text style={styles.mainActionText}>Chat with Team</Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       {/* Add Activity Modal */}
       <Modal

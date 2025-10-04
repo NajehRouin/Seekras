@@ -55,7 +55,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
     >
       <View style={styles.imageContainer}>
         <Image
-          source={{ uri: `${baseUrl}${product.image}` }}
+          source={{ uri: `${product.image}` }}
           style={styles.productImage}
         />
         {product.isSaved && (

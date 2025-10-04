@@ -32,9 +32,7 @@ const ChatProductDetailsScreen: React.FC<ChatDetailsScreenProps> = ({
         userId={recipient?.id}
         firstName={recipient?.fullName.split(" ")[0] || "Unknown"}
         lastName={recipient?.fullName.split(" ").slice(1).join(" ") || ""}
-        profileImageId={
-          recipient?.profileImage || "https://via.placeholder.com/50"
-        }
+        profileImageId={recipient?.profileImage}
       />
     </View>
   );

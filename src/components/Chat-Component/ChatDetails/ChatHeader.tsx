@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 import { Icon } from "../../../assets/Icons/Index";
 import { ChatDetailsStyles } from "../../../styles/Chat-Styles/ChatDetails";
+import { profilIcon } from "../../../assets/Index";
 
 const ChatHeader: React.FC<ChatHeaderProps> = ({
   navigation,
@@ -26,7 +27,7 @@ const ChatHeader: React.FC<ChatHeaderProps> = ({
         onPress={onPressProfileImage}
       >
         <Image
-          source={{ uri: profile_image_id }}
+          source={profile_image_id ? { uri: profile_image_id } : profilIcon}
           style={ChatDetailsStyles.profileImage}
         />
       </TouchableOpacity>

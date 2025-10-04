@@ -265,7 +265,7 @@ const FeedDetails = () => {
                   onPress={() => handleImagePress(url, index)}
                 >
                   <Image
-                    source={{ uri: `${baseUrl}${url}` }}
+                    source={{ uri: `${url}` }}
                     style={PostCardStyles.imagesDetails}
                   />
                 </TouchableOpacity>
@@ -286,7 +286,7 @@ const FeedDetails = () => {
         ) : (
           <TouchableOpacity onPress={() => handleImagePress(post.image)}>
             <Image
-              source={{ uri: `${baseUrl}${post.image}` }}
+              source={{ uri: `${post.image}` }}
               style={PostCardStyles.postImage}
             />
           </TouchableOpacity>
@@ -318,7 +318,7 @@ const FeedDetails = () => {
               {images.map((url, index) => (
                 <Image
                   key={index}
-                  source={{ uri: `${baseUrl}${url}` }}
+                  source={{ uri: `${url}` }}
                   style={styles.fullScreenImage}
                   resizeMode="contain"
                 />

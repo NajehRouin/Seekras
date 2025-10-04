@@ -97,7 +97,7 @@ const Profile: React.FC = () => {
 
   useEffect(() => {
     getAllPost();
-  }, []);
+  }, [user]);
 
   // Function to render post item
   const renderPostItem: ListRenderItem<Post> = ({ item }) => (
@@ -121,7 +121,7 @@ const Profile: React.FC = () => {
 
       {item.image && (
         <Image
-          source={{ uri: `${baseUrl}` + "/" + item?.image }}
+          source={{ uri: item?.image }}
           style={styles.postImage}
           resizeMode="cover"
         />

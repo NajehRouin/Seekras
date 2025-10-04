@@ -48,7 +48,7 @@ export const FeedList: React.FC<FeedListProps> = ({ navigation }) => {
         user: `${user.firstName || ""} ${user.lastName || ""}`.trim(),
         location: post.locationName,
         userImage: user.profileId?.profileImage,
-        image: `${baseUrl}/${post?.image}`,
+        image: post?.image,
         caption: post.content || "",
         likes: post.likesCount || 0,
         comments: post.commentsCount || 0,
@@ -147,7 +147,7 @@ export const FeedList: React.FC<FeedListProps> = ({ navigation }) => {
       onRefresh={loadPosts}
       ListEmptyComponent={
         <ErrorText
-          message="No posts found. Try refreshing or check back later."
+          message=" "
           color={theme.text}
           onRetry={loadPosts}
           retryText="Refresh"

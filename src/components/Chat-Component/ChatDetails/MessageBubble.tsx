@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import { Icon } from "../../../assets/Icons/Index";
 import { ChatDetailsStyles } from "../../../styles/Chat-Styles/ChatDetails";
+import { profilIcon } from "../../../assets/Index";
 
 const MessageBubble: React.FC<MessageBubbleProps> = ({
   text,
   time,
+
   type,
   status,
   sender,
@@ -27,8 +29,11 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           : ChatDetailsStyles.sentContainer,
       ]}
     >
-      {isReceived && avatar && (
-        <Image source={{ uri: avatar }} style={ChatDetailsStyles.avatar} />
+      {isReceived && (
+        <Image
+          source={avatar ? { uri: avatar } : profilIcon}
+          style={ChatDetailsStyles.avatar}
+        />
       )}
 
       <View style={ChatDetailsStyles.contentContainer}>

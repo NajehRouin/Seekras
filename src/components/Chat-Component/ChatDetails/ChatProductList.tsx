@@ -25,6 +25,7 @@ import {
   disconnectSocket,
 } from "../../../utils/socket";
 import MessageBuubleProduct from "./MessageBuubleProduct";
+import { profilIcon } from "../../../assets/Index";
 
 interface Sender {
   id: string;
@@ -86,9 +87,7 @@ const ChatProductList: React.FC<ChatDetailsListProps> = ({
           id: msg.sender._id,
           firstName: msg.sender.firstName,
           fullName: msg.sender.profileId?.fullName || "Unknown",
-          profileImage:
-            msg.sender.profileId?.profileImage ||
-            "https://via.placeholder.com/50",
+          profileImage: msg.sender.profileId?.profileImage,
         },
         message: msg.message,
         image: msg.image,
@@ -125,9 +124,7 @@ const ChatProductList: React.FC<ChatDetailsListProps> = ({
               id: newMessage.sender._id,
               firstName: newMessage.sender.firstName,
               fullName: newMessage.sender.profileId?.fullName || "Unknown",
-              profileImage:
-                newMessage.sender.profileId?.profileImage ||
-                "https://via.placeholder.com/50",
+              profileImage: newMessage.sender.profileId?.profileImage,
             },
             message: newMessage.message,
             image: newMessage.image,
@@ -200,8 +197,7 @@ const ChatProductList: React.FC<ChatDetailsListProps> = ({
           id: user?._id || "",
           firstName: user?.firstName || "Me",
           fullName: user?.profileId?.fullName || "Me",
-          profileImage:
-            user?.profileId?.profileImage || "https://via.placeholder.com/50",
+          profileImage: user?.profileId?.profileImage || profilIcon,
         },
         message: response?.message?.message,
         sender_id: user?._id,
@@ -238,7 +234,7 @@ const ChatProductList: React.FC<ChatDetailsListProps> = ({
       <>
         {item.image && (
           <Image
-            source={{ uri: baseUrl + item.image }}
+            source={{ uri: item.image }}
             style={[
               ChatDetailsStyles.messageImage,
               {

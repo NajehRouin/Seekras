@@ -41,18 +41,6 @@ const AppDrawer = () => {
           ),
         }}
       />
-
-      <Drawer.Screen
-        name="AddNextTrip"
-        component={TripsScreen}
-        options={{
-          headerShown: false,
-          title: "Add trip",
-          drawerIcon: ({ color, size }) => (
-            <Ionicons name="compass-outline" size={size} color={color} />
-          ),
-        }}
-      />
     </Drawer.Navigator>
   );
 };

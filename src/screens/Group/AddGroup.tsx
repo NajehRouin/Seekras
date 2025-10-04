@@ -23,6 +23,7 @@ import { useAuth } from "../../stores/authStore";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { createGroup, findAllUsers } from "../../utils/api";
 import Toast from "react-native-toast-message";
+import { profilIcon } from "../../assets/Index";
 interface User {
   id: string;
   name: string;
@@ -147,7 +148,7 @@ const AddGroup: React.FC<AddGrouptScreenProps> = ({ navigation }) => {
         text1: "groupe created",
         text2: "groupe created successfully!",
       });
-      //navigation.goBack();
+      navigation.goBack();
     }
   };
 
@@ -219,7 +220,7 @@ const AddGroup: React.FC<AddGrouptScreenProps> = ({ navigation }) => {
                 <View key={userId} style={styles.teammate}>
                   <View style={styles.teammateContainer}>
                     <Image
-                      source={{ uri: User?.avatar }}
+                      source={User?.avatar ? { uri: User?.avatar } : profilIcon}
                       style={styles.teammateAvatar}
                     />
                     {userId !== user?._id && (
@@ -266,7 +267,7 @@ const AddGroup: React.FC<AddGrouptScreenProps> = ({ navigation }) => {
                   onPress={() => selectMembres(item.id)}
                 >
                   <Image
-                    source={{ uri: item.avatar }}
+                    source={item.avatar ? { uri: item.avatar } : profilIcon}
                     style={styles.hobbyImage}
                   />
                   <Text style={styles.hobbyText}>
@@ -322,7 +323,8 @@ const styles = StyleSheet.create({
   createButton: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: "#007AFF",
+    backgroundColor: "#18707E",
+
     borderRadius: 5,
   },
   createButtonText: {

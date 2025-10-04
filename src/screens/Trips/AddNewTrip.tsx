@@ -26,6 +26,7 @@ import { hobbies } from "../../data/CompleteProfile";
 import { createTrip, findAllUsers } from "../../utils/api";
 import { useAuth } from "../../stores/authStore";
 import Toast from "react-native-toast-message";
+import { profilIcon } from "../../assets/Index";
 // Interface Hobby
 interface Hobby {
   id: number;
@@ -88,7 +89,7 @@ const AddNewTrip: React.FC = () => {
   const availableUsers: User[] = allUsers.map((user) => ({
     id: user._id,
     name: user.profileId.fullName,
-    avatar: user.profileId.profileImage,
+    avatar: user?.profileId?.profileImage,
   }));
 
   // Filter users to include only those in the teammates array
@@ -123,6 +124,7 @@ const AddNewTrip: React.FC = () => {
     const fetchUsers = async () => {
       try {
         const data = await findAllUsers();
+
         setAllUsers(data);
       } catch (error) {
         console.error(
@@ -399,7 +401,9 @@ const AddNewTrip: React.FC = () => {
                       <View key={userId} style={modalStyles.teammate}>
                         <View style={modalStyles.teammateContainer}>
                           <Image
-                            source={{ uri: User?.avatar }}
+                            source={
+                              User?.avatar ? { uri: User?.avatar } : profilIcon
+                            }
                             style={modalStyles.teammateAvatar}
                           />
                           {userId !== user?._id && (
@@ -579,7 +583,9 @@ const AddNewTrip: React.FC = () => {
                       onPress={() => selectTeammate(item.id)}
                     >
                       <Image
-                        source={{ uri: item.avatar }}
+                        source={
+                          item?.avatar ? { uri: item?.avatar } : profilIcon
+                        }
                         style={modalStyles.hobbyImage}
                       />
                       <Text style={modalStyles.hobbyText}>

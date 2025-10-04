@@ -20,6 +20,7 @@ import {
   getAllConversation,
   createConversation,
 } from "../../utils/api";
+import { profilIcon } from "../../assets/Index";
 
 // Define the User type
 interface User {
@@ -139,7 +140,10 @@ const FollowersScreen: React.FC = () => {
       style={styles.userContainer}
       onPress={() => navigateToProfile(item.id)}
     >
-      <Image source={{ uri: item.imageUrl }} style={styles.userImage} />
+      <Image
+        source={item.imageUrl ? { uri: item.imageUrl } : profilIcon}
+        style={styles.userImage}
+      />
       <Text style={[styles.userName, { color: theme.text }]}>{item.name}</Text>
       <TouchableOpacity
         style={[styles.messageButton, { backgroundColor: "#18707e" }]}

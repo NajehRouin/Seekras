@@ -1,6 +1,6 @@
 import { io, Socket } from "socket.io-client";
 
-const API_URL = "http://192.168.1.15:5000";
+const API_URL = "http://10.201.126.140:5000";
 
 interface SocketCallbacks {
   onNewMessage?: (message: any) => void;

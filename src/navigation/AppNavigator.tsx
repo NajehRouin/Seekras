@@ -44,7 +44,11 @@ export function AppNavigator() {
         options={{ headerShown: false }}
       />
       <AppStack.Screen name="Profile" component={Profile} />
-      <AppStack.Screen name="EditProfile" component={EditProfile} />
+      <AppStack.Screen
+        name="EditProfile"
+        component={EditProfile}
+        options={{ headerShown: false }}
+      />
       <AppStack.Screen
         name="Notifications"
         component={Notifications}
