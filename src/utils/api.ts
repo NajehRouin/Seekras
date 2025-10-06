@@ -1,4 +1,5 @@
 export const baseUrl: string = "http://10.201.126.140:5000/api";
+export const API_URL = "http://10.201.126.140:5000";
 import * as ImagePicker from "expo-image-picker";
 import { Product, ProcustUser } from "../data/Marketplace";
 

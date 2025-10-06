@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { Icon } from "../../../assets/Icons/Index";
 import { CreatePostStyles } from "../../../styles/Feed-Styles/CreatePost";
+import { profilIcon } from "../../../assets/Index";
 
 interface TaggedUsers {
   _id: string;
@@ -62,7 +63,11 @@ const TagPeopleModal: React.FC<TagPeopleModalProps> = ({
                   onPress={() => onTagPerson(item)}
                 >
                   <Image
-                    source={{ uri: item.profileId.profileImage }}
+                    source={
+                      item.profileId.profileImage
+                        ? { uri: item.profileId.profileImage }
+                        : profilIcon
+                    }
                     style={CreatePostStyles.contactAvatar}
                   />
                   <Text style={CreatePostStyles.contactName}>
